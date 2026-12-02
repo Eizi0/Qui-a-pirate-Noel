@@ -1,0 +1,35 @@
+title: 'Script PowerShell qui télécharge un fichier avec WebClient'
+id: b059b238-6675-55b5-98f9-48afb85347b1
+related:
+    - id: 403c2cc0-7f6b-4925-9423-bfa573bed7eb
+      type: derived
+status: experimental
+description: |
+    Détecte, dans la journalisation des blocs de script (4104), l'usage de System.Net.WebClient pour télécharger
+    un fichier ou un script. Qui a piraté Noël ?, jour 3 (T1059.001).
+    Prérequis : journalisation des blocs de script activée (GPO).
+references:
+    - https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-050a
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/powershell/powershell_script/posh_ps_susp_download.yml
+author: 'Eizi0 (adaptation), d''après Florian Roth (Nextron Systems)'
+date: 2026-12-03
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    product: windows
+    category: ps_script
+    definition: 'Requirements: Script Block Logging must be enabled'
+detection:
+    selection_webclient:
+        ScriptBlockText|contains: 'Net.WebClient'
+    selection_telechargement:
+        ScriptBlockText|contains:
+            - '.DownloadFile('
+            - '.DownloadFileAsync('
+            - '.DownloadString('
+            - '.DownloadStringAsync('
+    condition: all of selection_*
+falsepositives:
+    - Scripts d'administration qui téléchargent des mises à jour
+level: medium

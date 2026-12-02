@@ -1,0 +1,42 @@
+title: 'Application Office qui lance un interpréteur de commandes'
+id: 5f60f6b0-122c-5158-88c0-4efd1d89eb99
+related:
+    - id: 438025f9-5856-4663-83f7-52f878a70a50
+      type: derived
+status: experimental
+description: |
+    Détecte Word, Excel ou PowerPoint qui lancent un interpréteur (PowerShell, cmd, mshta, wscript...),
+    comportement typique d'une macro malveillante. Qui a piraté Noël ?, jour 2 (T1204.002).
+references:
+    - https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-280a
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_office_susp_child_processes.yml
+author: 'Eizi0 (adaptation), d''après Florian Roth (Nextron Systems), Markus Neis, FPT.EagleEye Team, Vadim Khrykov, Cyb3rEng, Michael Haag, Christopher Peacock @securepeacock, @scythe_io'
+date: 2026-12-02
+tags:
+    - attack.execution
+    - attack.t1204.002
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '\WINWORD.EXE'
+            - '\EXCEL.EXE'
+            - '\POWERPNT.EXE'
+            - '\MSPUB.exe'
+            - '\VISIO.EXE'
+    selection_enfant:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\cmd.exe'
+            - '\mshta.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\rundll32.exe'
+            - '\regsvr32.exe'
+    condition: all of selection_*
+falsepositives:
+    - Modèles ou compléments Office métier qui lancent des scripts (à recenser)
+level: high

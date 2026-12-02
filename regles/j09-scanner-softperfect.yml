@@ -1,0 +1,30 @@
+title: 'Exécution du scanner réseau SoftPerfect (netscan)'
+id: d87487f2-a638-57f4-be8c-e8b922872d71
+related:
+    - id: ca387a8e-1c84-4da3-9993-028b45342d30
+      type: derived
+status: experimental
+description: |
+    Détecte le scanner SoftPerfect Network Scanner par son nom ou ses métadonnées, même renommé.
+    Qui a piraté Noël ?, jour 9 (T1018, T1046).
+references:
+    - https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-131a
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_pua_netscan.yml
+author: 'Eizi0 (adaptation), d''après @d4ns4n_ (Wuerth-Phoenix)'
+date: 2026-12-09
+tags:
+    - attack.discovery
+    - attack.t1018
+    - attack.t1046
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        - Image|endswith: '\netscan.exe'
+        - Product: 'Network Scanner'
+        - Description: 'Application for scanning networks'
+    condition: selection
+falsepositives:
+    - Administrateurs réseau qui utilisent l'outil légitimement
+level: medium

@@ -1,0 +1,34 @@
+title: 'Thread distant créé par un binaire de proxy dans un processus système'
+id: ca42e31c-fe0b-5b4e-96da-1510b5c43ae6
+status: experimental
+description: |
+    Détecte rundll32, regsvr32 ou PowerShell qui créent un thread distant (Sysmon 8) dans explorer.exe ou
+    svchost.exe : injection de processus. Règle maison. Qui a piraté Noël ?, jour 11 (T1055).
+references:
+    - https://attack.mitre.org/software/S0650/
+    - https://attack.mitre.org/techniques/T1055/
+author: 'Eizi0'
+date: 2026-12-11
+tags:
+    - attack.stealth
+    - attack.privilege-escalation
+    - attack.t1055
+logsource:
+    product: windows
+    category: create_remote_thread
+detection:
+    selection_source:
+        SourceImage|endswith:
+            - '\rundll32.exe'
+            - '\regsvr32.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_cible:
+        TargetImage|endswith:
+            - '\explorer.exe'
+            - '\svchost.exe'
+            - '\wermgr.exe'
+    condition: all of selection_*
+falsepositives:
+    - Outils de sécurité ou d'accessibilité qui injectent du code (à recenser)
+level: high

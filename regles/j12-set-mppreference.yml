@@ -1,0 +1,40 @@
+title: 'PowerShell qui désactive des protections de Microsoft Defender'
+id: 9dbff5b5-67de-5205-9eb3-c9ca4d5c3fc6
+related:
+    - id: 14c71865-6cd3-44ae-adaa-1db923fae5f2
+      type: derived
+status: experimental
+description: |
+    Détecte Set-MpPreference utilisé pour désactiver la surveillance en temps réel, comportementale ou des
+    scripts. Qui a piraté Noël ?, jour 12 (T1685, ex-T1562.001). Prérequis : journalisation des blocs de script.
+references:
+    - https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-050a
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/powershell/powershell_script/posh_ps_tamper_windows_defender_set_mp.yml
+author: 'Eizi0 (adaptation), d''après frack113, elhoim, Tim Shelton (fps, alias support), Swachchhanda Shrawan Poudel, Nasreddine Bencherchali (Nextron Systems)'
+date: 2026-12-12
+tags:
+    - attack.defense-impairment
+    - attack.t1685
+logsource:
+    product: windows
+    category: ps_script
+    definition: 'Requirements: Script Block Logging must be enabled'
+detection:
+    selection_cmdlet:
+        ScriptBlockText|contains: 'Set-MpPreference'
+    selection_option:
+        ScriptBlockText|contains:
+            - '-DisableRealtimeMonitoring $true'
+            - '-DisableRealtimeMonitoring 1'
+            - '-DisableBehaviorMonitoring $true'
+            - '-DisableBehaviorMonitoring 1'
+            - '-DisableScriptScanning $true'
+            - '-DisableScriptScanning 1'
+            - '-DisableIOAVProtection $true'
+            - '-DisableIOAVProtection 1'
+            - '-drtm $true'
+            - '-drtm 1'
+    condition: all of selection_*
+falsepositives:
+    - Scripts de dépannage d'administrateurs
+level: high

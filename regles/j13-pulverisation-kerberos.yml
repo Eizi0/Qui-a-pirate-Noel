@@ -1,0 +1,53 @@
+title: 'Échec de pré-authentification Kerberos : mauvais mot de passe'
+id: 168f69fb-ab0b-5e6e-b5e2-c33c43b093eb
+status: experimental
+description: |
+    Règle de base de la corrélation ci-dessous : 4771 avec le code 0x18 (mot de passe incorrect).
+    Seule, elle est trop bruyante pour alerter. Qui a piraté Noël ?, jour 13 (T1110.003).
+references:
+    - https://attack.mitre.org/techniques/T1110/003/
+author: 'Eizi0'
+date: 2026-12-13
+tags:
+    - attack.credential-access
+    - attack.t1110.003
+name: qapn_echec_preauth_kerberos
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4771
+        Status: '0x18'
+    condition: selection
+falsepositives:
+    - Utilisateurs qui se trompent de mot de passe
+level: low
+---
+title: Pulvérisation de mots de passe Kerberos depuis une même adresse
+id: 20796c92-66cf-56cb-90c1-045c0afa7c91
+status: experimental
+description: |
+    Au moins 10 comptes différents en échec de pré-authentification Kerberos depuis la même adresse IP
+    en 10 minutes. Règle maison (corrélation Sigma). Qui a piraté Noël ?, jour 13 (T1110.003).
+references:
+    - https://msrc.microsoft.com/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard/
+    - https://attack.mitre.org/techniques/T1110/003/
+author: Eizi0
+date: 2026-12-13
+tags:
+    - attack.credential-access
+    - attack.t1110.003
+correlation:
+    type: value_count
+    rules:
+        - qapn_echec_preauth_kerberos
+    group-by:
+        - IpAddress
+    timespan: 10m
+    condition:
+        gte: 10
+        field: TargetUserName
+falsepositives:
+    - Serveur partagé (Citrix, RDS) derrière lequel plusieurs utilisateurs se trompent en même temps
+level: high

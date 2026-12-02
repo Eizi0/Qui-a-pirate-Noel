@@ -1,0 +1,38 @@
+title: 'Tâche planifiée qui exécute un fichier d''AppData ou d''un dossier temporaire'
+id: 949bdb58-a404-578c-97fc-c15e0fe57397
+related:
+    - id: 3a734d25-df5c-4b99-8034-af1ddb5883a4
+      type: derived
+status: experimental
+description: |
+    Détecte la création (4698) d'une tâche planifiée dont l'action pointe vers un dossier inscriptible par
+    l'utilisateur. Qui a piraté Noël ?, jour 7 (T1053.005).
+    Prérequis : audit « Autres événements d'accès aux objets » activé.
+references:
+    - https://attack.mitre.org/software/S0367/
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_susp_scheduled_task_creation.yml
+author: 'Eizi0 (adaptation), d''après Nasreddine Bencherchali (Nextron Systems)'
+date: 2026-12-07
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.005
+logsource:
+    product: windows
+    service: security
+    definition: 'Requirements: Audit Other Object Access Events must be enabled'
+detection:
+    selection_evenement:
+        EventID: 4698
+    selection_chemin:
+        TaskContent|contains:
+            - '\AppData\Roaming\'
+            - '\AppData\Local\Temp\'
+            - '\Users\Public\'
+            - '\Windows\Temp\'
+            - 'C:\Temp\'
+            - '\Downloads\'
+    condition: all of selection_*
+falsepositives:
+    - Logiciels légitimes installés dans le profil utilisateur
+level: high

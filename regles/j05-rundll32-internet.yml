@@ -1,0 +1,41 @@
+title: 'rundll32.exe qui se connecte à une adresse hors du réseau local'
+id: 0e2d1d53-9d74-5aba-9914-fff128dbebab
+related:
+    - id: cdc8da7d-c303-42f8-b08c-b4ab47230263
+      type: derived
+status: experimental
+description: |
+    Détecte une connexion réseau sortante initiée par rundll32.exe vers une adresse publique, comme une balise
+    de commande et contrôle chargée par rundll32. Qui a piraté Noël ?, jour 5 (T1071.001).
+    La régularité des connexions (beaconing) se repère ensuite par analyse statistique.
+references:
+    - https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-131a
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/network_connection/net_connection_win_rundll32_net_connections.yml
+author: 'Eizi0 (adaptation), d''après Florian Roth (Nextron Systems)'
+date: 2026-12-05
+tags:
+    - attack.command-and-control
+    - attack.t1071.001
+    - attack.stealth
+    - attack.t1218.011
+logsource:
+    product: windows
+    category: network_connection
+detection:
+    selection:
+        Image|endswith: '\rundll32.exe'
+        Initiated: 'true'
+    filter_main_local:
+        DestinationIp|cidr:
+            - '127.0.0.0/8'
+            - '10.0.0.0/8'
+            - '172.16.0.0/12'
+            - '192.168.0.0/16'
+            - '169.254.0.0/16'
+            - '::1/128'
+            - 'fe80::/10'
+            - 'fc00::/7'
+    condition: selection and not 1 of filter_main_*
+falsepositives:
+    - Composants Windows qui passent par rundll32 pour joindre des services Microsoft (filtrer leurs plages)
+level: medium

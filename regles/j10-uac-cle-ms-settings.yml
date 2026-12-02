@@ -1,0 +1,27 @@
+title: 'Contournement de l''UAC : commande écrite dans la clé ms-settings'
+id: 8825f9a1-51d6-504a-895c-306e5ad3954d
+related:
+    - id: 9e8894c0-0ae0-11ef-9d85-1f2942bec57c
+      type: derived
+status: experimental
+description: |
+    Détecte l'écriture d'une commande dans HKCU\Software\Classes\ms-settings\Shell\Open\command, que lisent
+    fodhelper.exe et computerdefaults.exe. Qui a piraté Noël ?, jour 10 (T1548.002).
+references:
+    - https://attack.mitre.org/techniques/T1548/002/
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_susp_shell_open_keys_modification_patterns.yml
+author: 'Eizi0 (adaptation), d''après Swachchhanda Shrawan Poudel (Nextron Systems)'
+date: 2026-12-10
+tags:
+    - attack.privilege-escalation
+    - attack.t1548.002
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    selection:
+        TargetObject|contains: '\ms-settings\shell\open\command'
+    condition: selection
+falsepositives:
+    - Inconnus
+level: high

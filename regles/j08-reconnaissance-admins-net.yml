@@ -1,0 +1,45 @@
+title: 'Reconnaissance des groupes d''administrateurs avec net.exe'
+id: 41f867fc-e6f0-55a2-8065-7678644a7fd4
+related:
+    - id: d95de845-b83c-4a9a-8a6a-4fc802ebf6c0
+      type: derived
+status: experimental
+description: |
+    Détecte net.exe ou net1.exe utilisé pour lister les membres des groupes à privilèges du domaine.
+    Qui a piraté Noël ?, jour 8 (T1087.002).
+references:
+    - https://attack.mitre.org/techniques/T1087/002/
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_net_groups_and_accounts_recon.yml
+author: 'Eizi0 (adaptation), d''après Florian Roth (Nextron Systems), omkar72, @svch0st, Nasreddine Bencherchali (Nextron Systems)'
+date: 2026-12-08
+tags:
+    - attack.discovery
+    - attack.t1087.002
+    - attack.t1069.002
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_img:
+        - Image|endswith:
+              - '\net.exe'
+              - '\net1.exe'
+        - OriginalFileName:
+              - 'net.exe'
+              - 'net1.exe'
+    selection_groupe:
+        CommandLine|contains:
+            - ' group '
+            - ' localgroup '
+    selection_cible:
+        CommandLine|contains:
+            - 'domain admins'
+            - 'enterprise admins'
+            - 'admins du domaine'
+            - ' /do'
+    filter_main_ajout:
+        CommandLine|contains: ' /add'
+    condition: all of selection_* and not 1 of filter_main_*
+falsepositives:
+    - Administrateurs qui vérifient les membres d'un groupe (rare depuis un poste utilisateur)
+level: medium

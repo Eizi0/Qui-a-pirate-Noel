@@ -1,0 +1,27 @@
+title: 'Protection en temps réel de Microsoft Defender désactivée'
+id: cb4d8af2-ecb5-5c87-a037-2c127b6626e8
+related:
+    - id: b28e58e4-2a72-4fae-bdee-0fbe904db642
+      type: derived
+status: experimental
+description: |
+    Détecte l'événement 5001 du journal Microsoft Defender : la protection en temps réel est désactivée.
+    Qui a piraté Noël ?, jour 12 (T1685, ex-T1562.001).
+references:
+    - https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-050a
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/windefend/win_defender_real_time_protection_disabled.yml
+author: 'Eizi0 (adaptation), d''après Ján Trenčanský, frack113'
+date: 2026-12-12
+tags:
+    - attack.defense-impairment
+    - attack.t1685
+logsource:
+    product: windows
+    service: windefend
+detection:
+    selection:
+        EventID: 5001
+    condition: selection
+falsepositives:
+    - Action d'un administrateur (à confirmer)
+level: high

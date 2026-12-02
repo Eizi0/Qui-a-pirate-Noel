@@ -1,0 +1,35 @@
+title: 'Clé de registre Run qui lance un fichier d''AppData ou rundll32'
+id: 9e03d939-df9d-508e-af89-da3b471bdf76
+related:
+    - id: 20f0ee37-5942-4e45-b7d5-c5b5db9df5cd
+      type: derived
+status: experimental
+description: |
+    Détecte l'écriture d'une valeur dans une clé Run/RunOnce qui pointe vers AppData, un dossier public ou
+    rundll32.exe : persistance classique d'un logiciel malveillant. Qui a piraté Noël ?, jour 6 (T1547.001).
+references:
+    - https://attack.mitre.org/software/S0650/
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_currentversion.yml
+author: 'Eizi0 (adaptation), d''après Victor Sergeev, Daniil Yugoslavskiy, Gleb Sukhodolskiy, Timur Zinniatullin, oscd.community, Tim Shelton, frack113 (split)'
+date: 2026-12-06
+tags:
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    selection_cle:
+        TargetObject|contains:
+            - '\Software\Microsoft\Windows\CurrentVersion\Run\'
+            - '\Software\Microsoft\Windows\CurrentVersion\RunOnce\'
+    selection_valeur:
+        Details|contains:
+            - '\AppData\Roaming\'
+            - '\AppData\Local\Temp\'
+            - '\Users\Public\'
+            - 'rundll32'
+    condition: all of selection_*
+falsepositives:
+    - Logiciels installés par utilisateur dans AppData (Teams, Discord, OneDrive...) : à mettre en liste d'exclusion
+level: medium
