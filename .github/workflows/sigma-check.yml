@@ -1,0 +1,20 @@
+name: Vérification des règles Sigma
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  sigma:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer sigma-cli
+        run: pip install sigma-cli pysigma-backend-splunk
+      - name: Valider les règles
+        run: sigma check --fail-on-error --fail-on-issues regles/
+      - name: Convertir en Splunk
+        run: sigma convert -t splunk -p splunk_windows regles/ > /dev/null
