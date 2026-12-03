@@ -11,6 +11,18 @@ Les vidéos affichent des versions simplifiées pour rester lisibles en une minu
 | 1 | [T1566.001](https://attack.mitre.org/techniques/T1566/001/) | Phishing avec pièce jointe | [Pièce jointe à risque écrite dans le dossier temporaire d'Outlook](regles/j01-piece-jointe-outlook.yml) | Sysmon 11 | dérivée de SigmaHQ |
 | 2 | [T1204.002](https://attack.mitre.org/techniques/T1204/002/) | Exécution par l'utilisateur | [Application Office qui lance un interpréteur de commandes](regles/j02-office-lance-interpreteur.yml) | Sysmon 1 | dérivée de SigmaHQ |
 | 3 | [T1059.001](https://attack.mitre.org/techniques/T1059/001/) | PowerShell | [Script PowerShell qui télécharge un fichier avec WebClient](regles/j03-powershell-telechargement.yml) | PowerShell 4104 | dérivée de SigmaHQ |
+| 4 | [T1027.010](https://attack.mitre.org/techniques/T1027/010/) | Obfuscation de commandes | [PowerShell lancé avec une commande encodée en base64](regles/j04-powershell-commande-encodee.yml) | Sysmon 1 | dérivée de SigmaHQ |
+| 5 | [T1071.001](https://attack.mitre.org/techniques/T1071/001/) | C2 sur protocole web | [rundll32.exe qui se connecte à une adresse hors du réseau local](regles/j05-rundll32-internet.yml) | Sysmon 3 | dérivée de SigmaHQ |
+| 6 | [T1547.001](https://attack.mitre.org/techniques/T1547/001/) | Clés de registre Run | [Clé de registre Run qui lance un fichier d'AppData ou rundll32](regles/j06-cle-run-appdata.yml) | Sysmon 13 | dérivée de SigmaHQ |
+| 7 | [T1053.005](https://attack.mitre.org/techniques/T1053/005/) | Tâche planifiée | [Tâche planifiée qui exécute un fichier d'AppData ou d'un dossier temporaire](regles/j07-tache-planifiee-appdata.yml) | Sécurité 4698 | dérivée de SigmaHQ |
+| 8 | [T1087.002](https://attack.mitre.org/techniques/T1087/002/) | Découverte des comptes du domaine | [Reconnaissance des groupes d'administrateurs avec net.exe](regles/j08-reconnaissance-admins-net.yml) | Sysmon 1 | dérivée de SigmaHQ |
+| 9 | [T1018](https://attack.mitre.org/techniques/T1018/) | Découverte des systèmes distants | [Exécution du scanner réseau SoftPerfect (netscan)](regles/j09-scanner-softperfect.yml) | Sysmon 1 | dérivée de SigmaHQ |
+| 10 | [T1548.002](https://attack.mitre.org/techniques/T1548/002/) | Contournement de l'UAC | [Contournement de l'UAC : commande écrite dans la clé ms-settings](regles/j10-uac-cle-ms-settings.yml) | Sysmon 1 et 13 | dérivée de SigmaHQ |
+| 10 | [T1548.002](https://attack.mitre.org/techniques/T1548/002/) | Contournement de l'UAC | [Contournement de l'UAC : fodhelper.exe lance un processus](regles/j10-uac-fodhelper.yml) | Sysmon 1 et 13 | dérivée de SigmaHQ |
+| 11 | [T1055](https://attack.mitre.org/techniques/T1055/) | Injection de processus | [Thread distant créé par un binaire de proxy dans un processus système](regles/j11-thread-distant-suspect.yml) | Sysmon 8 | maison |
+| 12 | [T1685](https://attack.mitre.org/techniques/T1685/) | Désactivation d'outils (ex-T1562.001) | [Protection en temps réel de Microsoft Defender désactivée](regles/j12-defender-temps-reel-desactive.yml) | Defender 5001, PowerShell 4104 | dérivée de SigmaHQ |
+| 12 | [T1685](https://attack.mitre.org/techniques/T1685/) | Désactivation d'outils (ex-T1562.001) | [PowerShell qui désactive des protections de Microsoft Defender](regles/j12-set-mppreference.yml) | Defender 5001, PowerShell 4104 | dérivée de SigmaHQ |
+| 13 | [T1110.003](https://attack.mitre.org/techniques/T1110/003/) | Pulvérisation de mots de passe | [Échec de pré-authentification Kerberos : mauvais mot de passe](regles/j13-pulverisation-kerberos.yml) | Sécurité 4771 | maison |
 
 ## Statut
 
