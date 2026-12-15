@@ -1,0 +1,36 @@
+title: 'Ticket de service Kerberos demandé en RC4 (Kerberoasting)'
+id: af3f427c-bffb-5848-8001-90d8d046d6e1
+related:
+    - id: d04ae2b8-ad54-4de0-bd87-4bc1da66aa59
+      type: derived
+status: experimental
+description: |
+    Détecte une demande de ticket de service réussie chiffrée en RC4 (0x17) pour un compte de service
+    (hors comptes machine et krbtgt) : le ticket peut alors être cassé hors ligne pour retrouver le mot de passe.
+    Qui a piraté Noël ?, jour 14 (T1558.003). Plus fiable si le domaine impose AES.
+references:
+    - https://attack.mitre.org/techniques/T1558/003/
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_kerberoasting_activity.yml
+author: 'Eizi0 (adaptation), d''après @kostastsale'
+date: 2026-12-14
+tags:
+    - attack.credential-access
+    - attack.t1558.003
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4769
+        Status: '0x0'
+        TicketEncryptionType: '0x17'
+    filter_main_krbtgt:
+        ServiceName|endswith:
+            - 'krbtgt'
+            - '$'
+    filter_main_machine_accounts:
+        TargetUserName|contains: '$@'
+    condition: selection and not 1 of filter_main_*
+falsepositives:
+    - Applications anciennes qui ne savent pas faire d'AES
+level: medium

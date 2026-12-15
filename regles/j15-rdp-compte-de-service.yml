@@ -1,0 +1,31 @@
+title: 'Session Bureau à distance ouverte par un compte de service'
+id: c865c344-4785-5c9c-bdfa-7c030dbee720
+related:
+    - id: 0f63e1ef-1eb9-4226-9d54-8927ca08520a
+      type: derived
+status: experimental
+description: |
+    Détecte une ouverture de session RDP (4624, type 10) par un compte dont le nom commence par « svc ».
+    Un compte de service n'a pas de raison d'ouvrir une session interactive. Qui a piraté Noël ?, jour 15 (T1021.001).
+    Adapter le préfixe à la convention de nommage locale.
+references:
+    - https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-131a
+    - https://attack.mitre.org/techniques/T1021/001/
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/account_management/win_security_admin_rdp_login.yml
+author: 'Eizi0 (adaptation), d''après juju4'
+date: 2026-12-15
+tags:
+    - attack.lateral-movement
+    - attack.t1021.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4624
+        LogonType: 10
+        TargetUserName|startswith: 'svc'
+    condition: selection
+falsepositives:
+    - Administrateur qui se connecte (à tort) avec un compte de service
+level: high
