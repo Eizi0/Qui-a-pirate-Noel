@@ -1,0 +1,40 @@
+title: 'Réplication Active Directory demandée par un compte qui n''est pas une machine (DCSync)'
+id: 81e732a7-3da9-5d66-8386-ec24744e6ff5
+related:
+    - id: 17d619c1-e020-4347-957e-1d1207455c93
+      type: derived
+status: experimental
+description: |
+    Détecte l'usage des droits de réplication de l'annuaire (4662) par un compte qui n'est pas un compte machine.
+    Seuls les contrôleurs de domaine répliquent. Qui a piraté Noël ?, jour 16 (T1003.006).
+    Prérequis : audit « Accès au service d'annuaire » et SACL sur la racine du domaine.
+references:
+    - https://attack.mitre.org/techniques/T1003/006/
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_ad_replication_non_machine_account.yml
+author: 'Eizi0 (adaptation), d''après Roberto Rodriguez @Cyb3rWard0g'
+date: 2026-12-16
+tags:
+    - attack.credential-access
+    - attack.t1003.006
+logsource:
+    product: windows
+    service: security
+    definition: 'Requirements: SACL on the domain NC root and "Directory Service Access" auditing'
+detection:
+    selection:
+        EventID: 4662
+        Properties|contains:
+            - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+            - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+            - '9923a32a-3607-11d2-b9be-0000f87a36b2'
+            - '89e95b76-444d-4c62-991a-0facbeda640c'
+    filter_main_machine_accounts:
+        SubjectUserName|endswith: '$'
+    filter_optional_msol:
+        SubjectUserName|startswith:
+            - 'NT AUT'
+            - 'MSOL_'
+    condition: selection and not 1 of filter_main_* and not 1 of filter_optional_*
+falsepositives:
+    - Comptes de synchronisation légitimes (Entra Connect, outils de migration) à exclure
+level: high
