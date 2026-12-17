@@ -26,6 +26,7 @@ Les vidéos affichent des versions simplifiées pour rester lisibles en une minu
 | 14 | [T1558.003](https://attack.mitre.org/techniques/T1558/003/) | Kerberoasting | [Ticket de service Kerberos demandé en RC4 (Kerberoasting)](regles/j14-kerberoasting-rc4.yml) | Sécurité 4769 | dérivée de SigmaHQ |
 | 15 | [T1021.001](https://attack.mitre.org/techniques/T1021/001/) | Bureau à distance (RDP) | [Session Bureau à distance ouverte par un compte de service](regles/j15-rdp-compte-de-service.yml) | Sécurité 4624 | dérivée de SigmaHQ |
 | 16 | [T1003.006](https://attack.mitre.org/techniques/T1003/006/) | DCSync | [Réplication Active Directory demandée par un compte qui n'est pas une machine](regles/j16-dcsync-compte-humain.yml) | Sécurité 4662 | dérivée de SigmaHQ |
+| 17 | [T1136.002](https://attack.mitre.org/techniques/T1136/002/) | Création d'un compte de domaine | [Membre ajouté à un groupe à privilèges du domaine](regles/j17-ajout-groupe-privilegie.yml) | Sécurité 4728, 4732, 4756 | maison |
 
 ## Statut
 
