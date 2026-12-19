@@ -1,0 +1,37 @@
+title: 'Exécution de Rclone vers un stockage distant'
+id: 3dd290e5-30e9-55e6-8b9b-d1cb1b770c1e
+related:
+    - id: e37db05d-d1f9-49c8-b464-cee1a4b11638
+      type: derived
+status: experimental
+description: |
+    Détecte Rclone (même renommé, via sa description) lancé avec une commande de copie ou de synchronisation.
+    Qui a piraté Noël ?, jour 19 (T1567.002).
+references:
+    - https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-131a
+    - https://attack.mitre.org/techniques/T1567/002/
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_pua_rclone_execution.yml
+author: 'Eizi0 (adaptation), d''après Bhabesh Raj, Sittikorn S, Aaron Greetham (@beardofbinary) - NCC Group'
+date: 2026-12-19
+tags:
+    - attack.exfiltration
+    - attack.t1567.002
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_img:
+        - Image|endswith: '\rclone.exe'
+        - Description: 'Rsync for cloud storage'
+    selection_cli:
+        CommandLine|contains:
+            - 'copy'
+            - 'sync'
+            - 'mega'
+            - 'pcloud'
+            - 'ftp'
+            - '--transfers'
+    condition: all of selection_*
+falsepositives:
+    - Usage légitime de Rclone pour des sauvegardes (à inventorier)
+level: high

@@ -28,6 +28,7 @@ Les vidéos affichent des versions simplifiées pour rester lisibles en une minu
 | 16 | [T1003.006](https://attack.mitre.org/techniques/T1003/006/) | DCSync | [Réplication Active Directory demandée par un compte qui n'est pas une machine](regles/j16-dcsync-compte-humain.yml) | Sécurité 4662 | dérivée de SigmaHQ |
 | 17 | [T1136.002](https://attack.mitre.org/techniques/T1136/002/) | Création d'un compte de domaine | [Membre ajouté à un groupe à privilèges du domaine](regles/j17-ajout-groupe-privilegie.yml) | Sécurité 4728, 4732, 4756 | maison |
 | 18 | [T1560.001](https://attack.mitre.org/techniques/T1560/001/) | Archivage avec un utilitaire | [Compression récursive avec mot de passe par rar.exe](regles/j18-rar-compression-gourmande.yml) | Sysmon 1 | dérivée de SigmaHQ |
+| 19 | [T1567.002](https://attack.mitre.org/techniques/T1567/002/) | Exfiltration vers un stockage cloud | [Exécution de Rclone vers un stockage distant](regles/j19-rclone.yml) | Sysmon 1 | dérivée de SigmaHQ |
 
 ## Statut
 
