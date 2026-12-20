@@ -1,0 +1,29 @@
+title: 'Exécution du service PsExec (PSEXESVC)'
+id: 43cc0278-549a-5a33-b8ec-04956a24531c
+related:
+    - id: fdfcbd78-48f1-4a4b-90ac-d82241e368c5
+      type: derived
+status: experimental
+description: |
+    Détecte le démarrage de PSEXESVC.exe, le service installé à distance par PsExec.
+    Qui a piraté Noël ?, jour 20 (T1569.002).
+references:
+    - https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-131a
+    - https://attack.mitre.org/techniques/T1569/002/
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_sysinternals_psexesvc.yml
+author: 'Eizi0 (adaptation), d''après Thomas Patzke, Romaissa Adjailia, Florian Roth (Nextron Systems)'
+date: 2026-12-20
+tags:
+    - attack.execution
+    - attack.t1569.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        - Image: 'C:\Windows\PSEXESVC.exe'
+        - OriginalFileName: 'psexesvc.exe'
+    condition: selection
+falsepositives:
+    - Tâches d'administration légitimes avec PsExec
+level: medium
