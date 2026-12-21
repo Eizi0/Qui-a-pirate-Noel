@@ -30,6 +30,7 @@ Les vidéos affichent des versions simplifiées pour rester lisibles en une minu
 | 18 | [T1560.001](https://attack.mitre.org/techniques/T1560/001/) | Archivage avec un utilitaire | [Compression récursive avec mot de passe par rar.exe](regles/j18-rar-compression-gourmande.yml) | Sysmon 1 | dérivée de SigmaHQ |
 | 19 | [T1567.002](https://attack.mitre.org/techniques/T1567/002/) | Exfiltration vers un stockage cloud | [Exécution de Rclone vers un stockage distant](regles/j19-rclone.yml) | Sysmon 1 | dérivée de SigmaHQ |
 | 20 | [T1569.002](https://attack.mitre.org/techniques/T1569/002/) | Exécution par service (PsExec) | [Exécution du service PsExec (PSEXESVC)](regles/j20-psexec-service.yml) | Sysmon 1, Système 7045 | dérivée de SigmaHQ |
+| 21 | [T1490](https://attack.mitre.org/techniques/T1490/) | Empêcher la restauration | [Suppression des clichés instantanés ou du catalogue de sauvegarde](regles/j21-suppression-cliches.yml) | Sysmon 1 | dérivée de SigmaHQ |
 
 ## Statut
 

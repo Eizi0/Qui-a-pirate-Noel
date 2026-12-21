@@ -1,0 +1,51 @@
+title: 'Suppression des clichés instantanés ou du catalogue de sauvegarde'
+id: 6b9ec5bb-fc47-509a-827b-198b5a242e9e
+related:
+    - id: c947b146-0abc-4c87-9c64-b17e9d7274a2
+      type: derived
+status: experimental
+description: |
+    Détecte vssadmin, wmic, PowerShell ou diskshadow qui suppriment des clichés instantanés, et wbadmin qui
+    supprime le catalogue de sauvegarde. Qui a piraté Noël ?, jour 21 (T1490).
+references:
+    - https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-131a
+    - https://attack.mitre.org/techniques/T1490/
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_shadow_copies_deletion.yml
+author: 'Eizi0 (adaptation), d''après Florian Roth (Nextron Systems), Michael Haag, Teymur Kheirkhabarov, Daniil Yugoslavskiy, oscd.community, Andreas Hunkeler (@Karneades)'
+date: 2026-12-21
+tags:
+    - attack.impact
+    - attack.t1490
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_shadow_img:
+        - Image|endswith:
+              - '\powershell.exe'
+              - '\pwsh.exe'
+              - '\wmic.exe'
+              - '\vssadmin.exe'
+              - '\diskshadow.exe'
+        - OriginalFileName:
+              - 'PowerShell.EXE'
+              - 'pwsh.dll'
+              - 'wmic.exe'
+              - 'VSSADMIN.EXE'
+              - 'diskshadow.exe'
+    selection_shadow_cli:
+        CommandLine|contains|all:
+            - 'shadow'
+            - 'delete'
+    selection_catalog_img:
+        - Image|endswith: '\wbadmin.exe'
+        - OriginalFileName: 'WBADMIN.EXE'
+    selection_catalog_cli:
+        CommandLine|contains|all:
+            - 'delete'
+            - 'catalog'
+            - 'quiet'
+    condition: all of selection_shadow_* or all of selection_catalog_*
+falsepositives:
+    - Administrateur qui supprime des clichés pour une raison légitime (rare)
+level: high
