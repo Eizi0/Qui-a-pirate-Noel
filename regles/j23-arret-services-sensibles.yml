@@ -1,0 +1,48 @@
+title: 'Arrêt de services de sauvegarde, de base de données ou de sécurité'
+id: 1ac1b8c5-9d35-55da-bdc6-4278ebe36496
+related:
+    - id: ce72ef99-22f1-43d4-8695-419dcb5d9330
+      type: derived
+status: experimental
+description: |
+    Détecte net, sc ou PowerShell qui arrêtent des services de sauvegarde, de base de données ou d'antivirus,
+    étape classique juste avant un chiffrement. Liste de services réduite (voir la règle SigmaHQ complète).
+    Qui a piraté Noël ?, jour 23 (T1489).
+references:
+    - https://attack.mitre.org/techniques/T1489/
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_service_tamper.yml
+author: 'Eizi0 (adaptation), d''après Nasreddine Bencherchali (Nextron Systems), frack113 , X__Junior (Nextron Systems)'
+date: 2026-12-23
+tags:
+    - attack.impact
+    - attack.t1489
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_tools_img:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+            - '\sc.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_tools_cli:
+        CommandLine|contains:
+            - ' stop '
+            - 'Stop-Service '
+            - ' config '
+    selection_services:
+        CommandLine|contains:
+            - 'MSSQL'
+            - 'SQLAgent'
+            - 'Veeam'
+            - 'BackupExec'
+            - 'Acronis'
+            - 'WinDefend'
+            - 'Sophos'
+            - 'vss'
+    condition: all of selection_*
+falsepositives:
+    - Fenêtres de maintenance planifiées (à exclure par horaire ou par compte)
+level: high

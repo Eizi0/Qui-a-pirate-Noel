@@ -33,6 +33,7 @@ Les vidéos affichent des versions simplifiées pour rester lisibles en une minu
 | 21 | [T1490](https://attack.mitre.org/techniques/T1490/) | Empêcher la restauration | [Suppression des clichés instantanés ou du catalogue de sauvegarde](regles/j21-suppression-cliches.yml) | Sysmon 1 | dérivée de SigmaHQ |
 | 22 | [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | Effacement des journaux (ex-T1070.001) | [Journal de sécurité Windows effacé](regles/j22-journal-securite-efface.yml) | Sécurité 1102 | dérivée de SigmaHQ |
 | 22 | [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | Effacement des journaux (ex-T1070.001) | [Effacement de journaux avec wevtutil ou PowerShell](regles/j22-wevtutil-effacement.yml) | Sysmon 1 | dérivée de SigmaHQ |
+| 23 | [T1489](https://attack.mitre.org/techniques/T1489/) | Arrêt de services | [Arrêt de services de sauvegarde, de base de données ou de sécurité](regles/j23-arret-services-sensibles.yml) | Sysmon 1 | dérivée de SigmaHQ |
 
 ## Statut
 
