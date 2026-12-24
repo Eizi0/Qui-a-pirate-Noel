@@ -1,0 +1,54 @@
+title: 'Extension ajoutée à des documents (chiffrement par rançongiciel)'
+id: 8e586da0-98b8-5fe9-ab08-ff1a72070f1f
+related:
+    - id: e3f673b3-65d1-4d80-9146-466f8b63fa99
+      type: derived
+status: experimental
+description: |
+    Détecte le renommage de documents avec une extension supplémentaire (ex. .xlsx → .xlsx.basta),
+    signature du chiffrement par rançongiciel. Qui a piraté Noël ?, jour 24 (T1486).
+references:
+    - https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-131a
+    - https://attack.mitre.org/techniques/T1486/
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/file/file_rename/file_rename_win_ransomware.yml
+author: 'Eizi0 (adaptation), d''après frack113'
+date: 2026-12-24
+tags:
+    - attack.impact
+    - attack.t1486
+logsource:
+    product: windows
+    category: file_rename
+    definition: 'Requirements: Microsoft-Windows-Kernel-File Provider with at least the KERNEL_FILE_KEYWORD_RENAME_SETLINK_PATH keyword'
+detection:
+    selection:
+        SourceFilename|endswith:
+            - '.doc'
+            - '.docx'
+            - '.jpg'
+            - '.pdf'
+            - '.png'
+            - '.pst'
+            - '.xls'
+            - '.xlsx'
+        TargetFilename|contains:
+            - '.doc.'
+            - '.docx.'
+            - '.jpg.'
+            - '.pdf.'
+            - '.png.'
+            - '.pst.'
+            - '.xls.'
+            - '.xlsx.'
+    filter_main_generic:
+        TargetFilename|endswith:
+            - '.backup'
+            - '.bak'
+            - '.old'
+            - '.orig'
+            - '.temp'
+            - '.tmp'
+    condition: selection and not 1 of filter_main_*
+falsepositives:
+    - Logiciels de sauvegarde
+level: medium

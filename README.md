@@ -34,6 +34,7 @@ Les vidéos affichent des versions simplifiées pour rester lisibles en une minu
 | 22 | [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | Effacement des journaux (ex-T1070.001) | [Journal de sécurité Windows effacé](regles/j22-journal-securite-efface.yml) | Sécurité 1102 | dérivée de SigmaHQ |
 | 22 | [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | Effacement des journaux (ex-T1070.001) | [Effacement de journaux avec wevtutil ou PowerShell](regles/j22-wevtutil-effacement.yml) | Sysmon 1 | dérivée de SigmaHQ |
 | 23 | [T1489](https://attack.mitre.org/techniques/T1489/) | Arrêt de services | [Arrêt de services de sauvegarde, de base de données ou de sécurité](regles/j23-arret-services-sensibles.yml) | Sysmon 1 | dérivée de SigmaHQ |
+| 24 | [T1486](https://attack.mitre.org/techniques/T1486/) | Chiffrement des données | [Extension ajoutée à des documents (chiffrement par rançongiciel)](regles/j24-extension-ajoutee.yml) | Renommage de fichier (Kernel-File) | dérivée de SigmaHQ |
 
 ## Statut
 
